@@ -1,6 +1,5 @@
 image:
   repository: cp.icr.io/cp/datapower/datapower-nano-operator
-  tag: build.344
 
 imagePullSecrets:
   - name: ibm-entitlement-key
