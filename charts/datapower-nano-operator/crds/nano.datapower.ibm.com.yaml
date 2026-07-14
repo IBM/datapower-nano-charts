@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: apis.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -430,7 +430,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: apisets.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -881,7 +881,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: assemblies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1098,7 +1098,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: autoscaleconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1404,7 +1404,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: jwtproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -2051,7 +2051,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: managements.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -2330,6 +2330,18 @@ spec:
                   type: object
                 nullable: true
                 type: array
+              http:
+                nullable: true
+                properties:
+                  version:
+                    description: Optionally restrict HTTP version to support. If unset
+                      (default), accept any version.
+                    enum:
+                    - HTTP/1
+                    - HTTP/2
+                    nullable: true
+                    type: string
+                type: object
               identityService:
                 description: Configuration for the identity service
                 nullable: true
@@ -3055,7 +3067,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: mcpprompts.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3361,7 +3373,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: mcpresources.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3653,7 +3665,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: mcptools.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3944,7 +3956,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: oauthproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4580,7 +4592,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: runtimeconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4916,6 +4928,26 @@ spec:
                 required:
                 - endpoints
                 type: object
+              protocols:
+                description: Optionally configure protocol settings applied to all
+                  Gateway-managed listeners.
+                nullable: true
+                properties:
+                  http:
+                    description: Optionally configure HTTP-layer settings for all
+                      HTTP/HTTPS listeners.
+                    nullable: true
+                    properties:
+                      version:
+                        description: Optionally restrict HTTP version to support.
+                          If unset (default), accept any version.
+                        enum:
+                        - HTTP/1
+                        - HTTP/2
+                        nullable: true
+                        type: string
+                    type: object
+                type: object
               replicas:
                 format: int32
                 nullable: true
@@ -4975,6 +5007,7 @@ spec:
                 nullable: true
                 type: string
               tlsServerProfile:
+                description: 'DEPRECATED: configure TLS in Gateway listeners instead'
                 nullable: true
                 type: string
             required:
@@ -5071,7 +5104,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: runtimes.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -5583,13 +5616,14 @@ spec:
                   description: Defines a single listener for the Runtime
                   properties:
                     defaultTlsServerProfile:
-                      description: Optionally configure a default TlsServerProfile
+                      description: 'DEPRECATED: use protocol instead; invalid when
+                        protocol is specified. Optionally configure a default TlsServerProfile
                         to use to secure this listener. If an SNI mapping is specified,
                         the default TlsServerProfile will be used for connections
                         that do not match an SNI entry. If no SNI mapping is specified,
                         the default TlsServerProfile will be used for all TLS connections.
                         If no SNI mapping is specified and no default TlsServerProfile
-                        is specified, the listener will not use TLS
+                        is specified, the listener will not use TLS'
                       nullable: true
                       type: string
                     name:
@@ -5605,10 +5639,91 @@ spec:
                       maximum: 32767
                       minimum: 1024
                       type: integer
+                    protocol:
+                      description: Select protocol for this listener. This property
+                        supersedes defaultTlsServerProfile and sni properties, which
+                        are both now DEPRECATED. If specifying protocol, then defaultTlsServerProfile
+                        and sni must not be set. If protocol is not set, selection
+                        is based on defaultTlsServerProfile and sni (legacy behavior
+                        prior to deprecation). If none of protocol, defaultTlsServerProfile,
+                        or sni are set, then this listener will serve plaintext HTTP
+                        and accept any HTTP version.
+                      nullable: true
+                      oneOf:
+                      - required:
+                        - http
+                      - required:
+                        - https
+                      properties:
+                        http:
+                          description: Accept HTTP protocol
+                          properties:
+                            version:
+                              description: Optionally restrict HTTP version to support.
+                                If unset (default), accept any version.
+                              enum:
+                              - HTTP/1
+                              - HTTP/2
+                              nullable: true
+                              type: string
+                          type: object
+                        https:
+                          description: Accept HTTPS protocol
+                          properties:
+                            defaultTlsServerProfile:
+                              description: Configure a default TlsServerProfile to
+                                use to secure this listener. If an SNI mapping is
+                                specified, the default TlsServerProfile will be used
+                                for connections that do not match an SNI entry. If
+                                no SNI mapping is specified, the default TlsServerProfile
+                                will be used for all TLS connections.
+                              nullable: true
+                              type: string
+                            sni:
+                              description: 'Configure an SNI mapping to use to secure
+                                this listener. NOTE: Specifying an SNI mapping is
+                                not supported for Runtimes in McpServer mode.'
+                              items:
+                                description: Defines a single Runtime Listener SNI
+                                  entry
+                                properties:
+                                  hostname:
+                                    description: The precise hostname or wildcard-prefixed
+                                      hostname (e.g., "*.example.com") against which
+                                      the SNI server name is compared
+                                    maxLength: 253
+                                    minLength: 1
+                                    pattern: ^(\*\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                    type: string
+                                  tlsServerProfile:
+                                    description: The TLS Server Profile to use for
+                                      TLS connections matching `hostname`
+                                    type: string
+                                required:
+                                - hostname
+                                - tlsServerProfile
+                                type: object
+                              type: array
+                            version:
+                              description: Optionally restrict HTTP version to support.
+                                If unset (default), accept any version.
+                              enum:
+                              - HTTP/1
+                              - HTTP/2
+                              nullable: true
+                              type: string
+                          type: object
+                          x-kubernetes-validations:
+                          - message: either defaultTlsServerProfile or at least one
+                              sni entry must be provided
+                            rule: has(self.defaultTlsServerProfile) || (has(self.sni)
+                              && self.sni.size() > 0)
+                      type: object
                     sni:
-                      description: 'Optionally configure an SNI mapping to use to
-                        secure this listener. Note: Specifying an SNI mapping is not
-                        supported for Runtimes in McpServer mode.'
+                      description: 'DEPRECATED: use protocol instead; invalid when
+                        protocol is specified. Optionally configure an SNI mapping
+                        to use to secure this listener. NOTE: Specifying an SNI mapping
+                        is not supported for Runtimes in McpServer mode.'
                       items:
                         description: Defines a single Runtime Listener SNI entry
                         properties:
@@ -5633,6 +5748,11 @@ spec:
                   - name
                   - port
                   type: object
+                  x-kubernetes-validations:
+                  - message: protocol cannot be specified alongside defaultTlsServerProfile
+                      or sni (remove defaultTlsServerProfile and sni if specified)
+                    rule: '!has(self.protocol) || (!has(self.defaultTlsServerProfile)
+                      && (!has(self.sni) || self.sni.size() == 0))'
                 type: array
               livenessProbe:
                 default:
@@ -7040,7 +7160,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: tlsclientprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7239,7 +7359,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: tlsserverprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7442,7 +7562,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.0.0
+    nano.datapower.ibm.com/operator-version: 1.0.1
   name: userdefinedpolicies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com

@@ -27,7 +27,7 @@ The following table lists the configurable parameters of the IBM DataPower Nano 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `image.repository` | Container image repository | `cp.icr.io/cp/datapower/datapower-nano-operator` |
-| `image.tag` | Container image tag | `1.0.0` |
+| `image.tag` | Container image tag | Chart `appVersion` |
 | `image.digest` | Container image digest (optional, overrides tag) | n/a |
 | `imagePullSecrets` | Image pull secrets for authenticated registries | `[{name: ibm-entitlement-key}]` |
 | `imagePullPolicy` | Container image pull policy | `IfNotPresent` |
