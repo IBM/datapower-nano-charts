@@ -12,9 +12,18 @@ rules:
   - apiGroups:
       - gateway.networking.k8s.io
     resources:
+      - referencegrants
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
+      - gateway.networking.k8s.io
+    resources:
       - gatewayclasses
       - gateways
       - httproutes
+      - tlsroutes
     verbs:
       - get
       - list
@@ -27,6 +36,7 @@ rules:
       - gatewayclasses/status
       - gateways/status
       - httproutes/status
+      - tlsroutes/status
     verbs:
       - get
       - patch
@@ -138,6 +148,19 @@ rules:
       - update
       - watch
   - apiGroups:
+      - rbac.authorization.k8s.io
+    resources:
+      - clusterroles
+      - clusterrolebindings
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch
+  - apiGroups:
       - autoscaling
     resources:
       - horizontalpodautoscalers
@@ -148,4 +171,12 @@ rules:
       - list
       - patch
       - update
+      - watch
+  - apiGroups:
+      - discovery.k8s.io
+    resources:
+      - endpointslices
+    verbs:
+      - get
+      - list
       - watch
