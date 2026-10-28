@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: apis.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -11,7 +11,6 @@ spec:
     - dpn
     kind: API
     plural: apis
-    shortNames: []
     singular: api
   scope: Namespaced
   versions:
@@ -438,7 +437,7 @@ spec:
             type: object
         required:
         - spec
-        title: ApiValidated
+        title: Api
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -452,7 +451,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: apisets.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -461,7 +460,6 @@ spec:
     - dpn
     kind: APISet
     plural: apisets
-    shortNames: []
     singular: apiset
   scope: Namespaced
   versions:
@@ -910,7 +908,7 @@ spec:
             type: object
         required:
         - spec
-        title: ApiSetValidated
+        title: ApiSet
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -924,7 +922,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: assemblies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1134,7 +1132,7 @@ spec:
             type: object
         required:
         - spec
-        title: AssemblyValidated
+        title: Assembly
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -1148,7 +1146,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: autoscaleconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1448,7 +1446,7 @@ spec:
             type: object
         required:
         - spec
-        title: AutoScaleConfigValidated
+        title: AutoScaleConfig
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -1462,7 +1460,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: jwtproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1603,6 +1601,15 @@ spec:
                                 required:
                                 - url
                                 type: object
+                              maxResponseSize:
+                                description: |-
+                                  Maximum response body size in bytes for the JWKS endpoint reply.
+                                  Defaults to 64 KB if not set.
+                                format: uint
+                                maximum: 67108864
+                                minimum: 1
+                                nullable: true
+                                type: integer
                               security:
                                 nullable: true
                                 oneOf:
@@ -1721,6 +1728,15 @@ spec:
                                 required:
                                 - url
                                 type: object
+                              maxResponseSize:
+                                description: |-
+                                  Maximum response body size in bytes for the JWKS endpoint reply.
+                                  Defaults to 64 KB if not set.
+                                format: uint
+                                maximum: 67108864
+                                minimum: 1
+                                nullable: true
+                                type: integer
                               security:
                                 nullable: true
                                 oneOf:
@@ -1832,6 +1848,15 @@ spec:
                                 required:
                                 - url
                                 type: object
+                              maxResponseSize:
+                                description: |-
+                                  Maximum response body size in bytes for the JWKS endpoint reply.
+                                  Defaults to 64 KB if not set.
+                                format: uint
+                                maximum: 67108864
+                                minimum: 1
+                                nullable: true
+                                type: integer
                               security:
                                 nullable: true
                                 oneOf:
@@ -1951,6 +1976,15 @@ spec:
                                 required:
                                 - url
                                 type: object
+                              maxResponseSize:
+                                description: |-
+                                  Maximum response body size in bytes for the JWKS endpoint reply.
+                                  Defaults to 64 KB if not set.
+                                format: uint
+                                maximum: 67108864
+                                minimum: 1
+                                nullable: true
+                                type: integer
                               security:
                                 nullable: true
                                 oneOf:
@@ -2084,7 +2118,7 @@ spec:
             type: object
         required:
         - spec
-        title: JWTProviderValidated
+        title: JWTProvider
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -2098,7 +2132,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: managements.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3155,7 +3189,7 @@ spec:
             type: object
         required:
         - spec
-        title: ManagementValidated
+        title: Management
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -3173,7 +3207,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: mcpprompts.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3473,7 +3507,7 @@ spec:
             type: object
         required:
         - spec
-        title: McpPromptValidated
+        title: McpPrompt
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -3487,7 +3521,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: mcpresources.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3773,7 +3807,7 @@ spec:
             type: object
         required:
         - spec
-        title: McpResourceValidated
+        title: McpResource
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -3787,7 +3821,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: mcptools.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4072,7 +4106,7 @@ spec:
             type: object
         required:
         - spec
-        title: McpToolValidated
+        title: McpTool
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -4086,7 +4120,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: oauthproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4202,6 +4236,15 @@ spec:
                             required:
                             - url
                             type: object
+                          maxResponseSize:
+                            description: |-
+                              Maximum response body size in bytes for the validator endpoint reply.
+                              Defaults to 64 KB if not set.
+                            format: uint
+                            maximum: 67108864
+                            minimum: 1
+                            nullable: true
+                            type: integer
                           security:
                             nullable: true
                             oneOf:
@@ -4301,6 +4344,15 @@ spec:
                         required:
                         - url
                         type: object
+                      maxResponseSize:
+                        description: |-
+                          Maximum response body size in bytes for the endpoint reply.
+                          Defaults to 64 KB if not set.
+                        format: uint
+                        maximum: 67108864
+                        minimum: 1
+                        nullable: true
+                        type: integer
                       security:
                         nullable: true
                         oneOf:
@@ -4426,6 +4478,15 @@ spec:
                         required:
                         - url
                         type: object
+                      maxResponseSize:
+                        description: |-
+                          Maximum response body size in bytes for the endpoint reply.
+                          Defaults to 64 KB if not set.
+                        format: uint
+                        maximum: 67108864
+                        minimum: 1
+                        nullable: true
+                        type: integer
                       security:
                         nullable: true
                         oneOf:
@@ -4540,6 +4601,15 @@ spec:
                         required:
                         - url
                         type: object
+                      maxResponseSize:
+                        description: |-
+                          Maximum response body size in bytes for the endpoint reply.
+                          Defaults to 64 KB if not set.
+                        format: uint
+                        maximum: 67108864
+                        minimum: 1
+                        nullable: true
+                        type: integer
                       security:
                         nullable: true
                         oneOf:
@@ -4702,7 +4772,7 @@ spec:
             type: object
         required:
         - spec
-        title: OAuthProviderValidated
+        title: OAuthProvider
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -4716,7 +4786,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: runtimeconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -5309,7 +5379,7 @@ spec:
             type: object
         required:
         - spec
-        title: RuntimeConfigValidated
+        title: RuntimeConfig
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -5323,7 +5393,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: runtimes.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -6746,7 +6816,7 @@ spec:
                           This may not match the version that a client requests.
                           If a client cannot support this version, it MUST disconnect.
                         enum:
-                        - "2025-06-18T00:00:00Z"
+                        - "2025-06-18"
                         - latest
                         - null
                         nullable: true
@@ -7580,7 +7650,7 @@ spec:
             type: object
         required:
         - spec
-        title: RuntimeValidated
+        title: Runtime
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -7598,7 +7668,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: tlsclientprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7787,7 +7857,7 @@ spec:
             type: object
         required:
         - spec
-        title: TlsClientProfileValidated
+        title: TlsClientProfile
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -7801,7 +7871,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: tlsserverprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7994,7 +8064,7 @@ spec:
             type: object
         required:
         - spec
-        title: TlsServerProfileValidated
+        title: TlsServerProfile
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less
@@ -8008,7 +8078,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.1.0
+    nano.datapower.ibm.com/operator-version: 1.2.0
   name: userdefinedpolicies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -8216,7 +8286,7 @@ spec:
             type: object
         required:
         - spec
-        title: UserDefinedPolicyValidated
+        title: UserDefinedPolicy
         type: object
         x-kubernetes-validations:
         - message: metadata.name must be 32 characters or less

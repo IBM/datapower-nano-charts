@@ -5,7 +5,7 @@ This Helm chart deploys the IBM DataPower Nano Operator to a Kubernetes cluster.
 ## Prerequisites
 
 - Kubernetes 1.32+
-- Gateway API v1.2.1 standard channel (see below)
+- Gateway API v1.5.1 standard channel (see below)
 - IBM Entitlement Key (for pulling images from `cp.icr.io`)
 - Helm 3+
 
@@ -14,7 +14,7 @@ This Helm chart deploys the IBM DataPower Nano Operator to a Kubernetes cluster.
 IBM DataPower Nano Operator depends on [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) CRDs being available in the cluster. If you do not already have Gateway API installed on your cluster, you can do so via:
 
 ```
-kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
 ```
 
 See the upstream Kubernetes docs on [Installing Gateway API](https://gateway-api.sigs.k8s.io/guides/getting-started/#installing-gateway-api) for reference.
@@ -42,11 +42,13 @@ If IBM DataPower Nano Operator had been installed previously on the cluster, it'
 kubectl get crd | grep 'nano.datapower.ibm.com'
 ```
 
-If any CRDs are present, they will **not** be updated during `helm install` or `helm upgrade`. You must manually update the CRDs:
+If any CRDs are present, you must manually update the CRDs:
 
 ```
 kubectl apply --server-side --force-conflicts -f crds/nano.datapower.ibm.com.yaml
 ```
+
+Later, when you `helm install`, supply the `--skip-crds` argument to avoid conflicts.
 
 ### Create namespace
 
@@ -81,6 +83,12 @@ Prior to installing the chart, adjust `values.yaml` as desired. When you're read
 
 ```bash
 helm install -n datapower-nano-system datapower-nano-operator .
+```
+
+If you manually applied the CRDs in the earlier step, use `--skip-crds` to prevent Helm from attempting to apply them itself:
+
+```bash
+helm install --skip-crds -n datapower-nano-system datapower-nano-operator .
 ```
 
 `datapower-nano-operator` is the Helm release name, you can customize this if you wish. This name will be used in subsequent operations like upgrading or uninstalling.
