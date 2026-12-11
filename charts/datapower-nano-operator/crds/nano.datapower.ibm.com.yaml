@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: apis.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -451,7 +451,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: apisets.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -922,7 +922,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: assemblies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1146,7 +1146,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: autoscaleconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -1460,7 +1460,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: jwtproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -2132,7 +2132,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: managements.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3207,7 +3207,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: mcpprompts.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3521,7 +3521,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: mcpresources.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -3821,7 +3821,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: mcptools.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4120,7 +4120,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: oauthproviders.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -4786,7 +4786,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: runtimeconfigs.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -5393,7 +5393,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: runtimes.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7668,7 +7668,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: tlsclientprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -7871,7 +7871,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: tlsserverprofiles.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com
@@ -8078,7 +8078,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    nano.datapower.ibm.com/operator-version: 1.2.0
+    nano.datapower.ibm.com/operator-version: 1.3.0
   name: userdefinedpolicies.nano.datapower.ibm.com
 spec:
   group: nano.datapower.ibm.com

@@ -2,8 +2,8 @@ apiVersion: v2
 name: datapower-nano-operator
 description: A Helm chart for IBM DataPower Nano Operator
 type: application
-version: 0.1.6
-appVersion: 1.2.0
+version: 0.1.7
+appVersion: 1.3.0
 keywords:
   - ibm
   - datapower
