@@ -1,0 +1,71 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.valkeyOperator.name }}
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "valkeyOperator.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: {{- include "valkeyOperator.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "valkeyOperator.labels" . | nindent 8 }}
+              {{- include "valkeyOperator.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- if .Values.valkeyOperator.imagePullSecrets }}
+      imagePullSecrets: {{ toYaml .Values.valkeyOperator.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ .Values.serviceAccountName }}
+      containers:
+      - name: {{ .Values.valkeyOperator.name }}
+        image: "{{ .Values.valkeyOperator.imageName }}:{{ .Values.valkeyOperator.imageTag }}"
+        imagePullPolicy: {{ .Values.valkeyOperator.imagePullPolicy }}
+        command:
+        - /operator
+        - manager
+        args:
+        - --leader-elect
+        - --metrics-bind-address=0
+        ports:
+        - containerPort: 8081
+          name: probe
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: probe
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: probe
+        env:
+        - name: OPERATOR_IMAGE
+          value: "{{ .Values.valkeyOperator.imageName }}:{{ .Values.valkeyOperator.imageTag }}"
+        - name: ENABLE_WEBHOOKS
+          value: "false"
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        {{- if .Values.valkeyOperator.watchNamespace }}
+        - name: WATCH_NAMESPACE
+          value: {{ .Values.valkeyOperator.watchNamespace | quote }}
+        {{- end }}
+        {{- if .Values.featureGates }}
+        - name: FEATURE_GATES
+          value: "{{- $first := true -}}
+          {{- range $feature, $enabled := .Values.featureGates -}}
+          {{- if not $first -}},{{- end -}}
+          {{- $first = false -}}
+          {{- $feature }}={{ $enabled -}}
+          {{- end -}}"
+        {{- end }}
+        {{- if .Values.resources }}
+        resources: {{ toYaml .Values.resources | nindent 10 }}
+        {{- end }}

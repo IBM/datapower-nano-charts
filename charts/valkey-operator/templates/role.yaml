@@ -1,0 +1,113 @@
+{{- if .Values.rbac.enabled }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Values.valkeyOperator.name }}-{{ .Release.Namespace }}
+  labels: {{- include "valkeyOperator.labels" . | nindent 4 }}
+rules:
+- apiGroups:
+  - valkey.datapower.ibm.com
+  resources:
+  - valkey
+  - valkeys
+  - valkeycluster
+  - valkeyclusters
+  - valkeyreplication
+  - valkeyreplications
+  - valkeysentinel
+  - valkeysentinels
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - valkey.datapower.ibm.com
+  resources:
+  - valkey/status
+  - valkeycluster/status
+  - valkeyclusters/status
+  - valkeyreplication/status
+  - valkeyreplications/status
+  - valkeysentinel/status
+  - valkeysentinels/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  - pods/exec
+  - pods
+  - services
+  - configmaps
+  - events
+  - persistentvolumeclaims
+  - namespaces
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - statefulsets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+{{- end }}

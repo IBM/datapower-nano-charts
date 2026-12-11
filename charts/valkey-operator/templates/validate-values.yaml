@@ -1,0 +1,17 @@
+{{- /*
+  Helm silently ignores values a chart no longer reads, so upgrading from 1.0.x
+  with an existing values file would drop configuration without a warning.
+  Fail instead, and point at the migration notes in CHANGELOG.md.
+*/ -}}
+{{- $removedTop := list "certificate" "certmanager" "issuer" "manager" "service" "serviceAccount" "priorityClassName" "nodeSelector" "podSecurityContext" "securityContext" "affinity" "tolerations" -}}
+{{- $removedOperator := list "podAnnotations" "podLabels" "extraArgs" "env" "webhook" "automountServiceAccountToken" "pprof" "metrics" -}}
+{{- $found := list -}}
+{{- range $key := $removedTop -}}
+{{- if hasKey $.Values $key }}{{ $found = append $found $key }}{{ end -}}
+{{- end -}}
+{{- range $key := $removedOperator -}}
+{{- if hasKey $.Values.valkeyOperator $key }}{{ $found = append $found (printf "valkeyOperator.%s" $key) }}{{ end -}}
+{{- end -}}
+{{- if $found -}}
+{{- fail (printf "chart valkey-operator 1.1.0 no longer reads these values: %s. Remove them or migrate them (see 'Upgrading from 1.0.x' in CHANGELOG.md)." (join ", " $found)) -}}
+{{- end -}}

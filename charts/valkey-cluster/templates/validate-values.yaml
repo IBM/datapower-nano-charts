@@ -1,0 +1,17 @@
+{{- /*
+  Helm silently ignores values a chart no longer reads, so upgrading from 1.0.x
+  with an existing values file would drop configuration without a warning.
+  Fail instead, and point at the migration notes in CHANGELOG.md.
+*/ -}}
+{{- $removedTop := list "serviceMonitor" "initContainer" "sidecars" "labels" "acl" "env" "affinity" "nodeSelector" "podSecurityContext" "priorityClassName" "securityContext" "tolerations" "serviceAccountName" "storageSpec" -}}
+{{- $removedCluster := list "enableMasterSlaveAntiAffinity" "maxMemoryPercentOfLimit" "minReadySeconds" "recreateStatefulSetOnUpdateInvalid" -}}
+{{- $found := list -}}
+{{- range $key := $removedTop -}}
+{{- if hasKey $.Values $key }}{{ $found = append $found $key }}{{ end -}}
+{{- end -}}
+{{- range $key := $removedCluster -}}
+{{- if hasKey $.Values.valkeyCluster $key }}{{ $found = append $found (printf "valkeyCluster.%s" $key) }}{{ end -}}
+{{- end -}}
+{{- if $found -}}
+{{- fail (printf "chart valkey-cluster 1.1.0 no longer reads these values: %s. Remove them or migrate them (see 'Upgrading from 1.0.x' in CHANGELOG.md)." (join ", " $found)) -}}
+{{- end -}}

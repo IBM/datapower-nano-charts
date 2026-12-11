@@ -1,0 +1,37 @@
+---
+# Minimal Valkey Operator Configuration
+valkeyOperator:
+  name: valkey-operator
+  imageName: cp.icr.io/cp/datapower/valkey-operator
+  imageTag: 1.1.0
+  imagePullPolicy: Always
+
+  # Image pull secrets
+  imagePullSecrets:
+    - name: ibm-entitlement-key
+
+  # Watch namespace (empty = all namespaces)
+  watchNamespace: ""
+
+# Operator resources
+resources:
+  limits:
+    cpu: 500m
+    memory: 500Mi
+  requests:
+    cpu: 500m
+    memory: 500Mi
+
+# Number of operator replicas
+replicas: 1
+
+# RBAC configuration
+rbac:
+  enabled: true
+
+# Service account
+serviceAccountName: valkey-operator
+
+# Feature gates
+featureGates:
+  GenerateConfigInInitContainer: true

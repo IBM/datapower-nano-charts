@@ -1,0 +1,11 @@
+{{- if eq .Values.externalConfig.enabled true }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.valkeyCluster.name }}-ext-config
+  labels: {{- include "valkey-cluster.labels" . | nindent 4 }}
+data:
+  valkey.conf: |
+{{- .Values.externalConfig.data | nindent 4 }}
+{{- end }}

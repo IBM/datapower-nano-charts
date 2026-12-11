@@ -1,0 +1,84 @@
+---
+# Minimal Valkey Standalone Configuration
+valkeyStandalone:
+  name: valkey
+  image: cp.icr.io/cp/datapower/valkey
+  tag: 8.1.12
+  imagePullPolicy: Always
+
+  # Image pull secrets
+  imagePullSecrets:
+    - name: ibm-entitlement-key
+
+  # Valkey password secret
+  valkeySecret:
+    secretName: ""
+    secretKey: ""
+
+  # Liveness probe configuration
+  livenessProbe:
+    failureThreshold: 5
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    successThreshold: 1
+    timeoutSeconds: 5
+  # Readiness probe configuration
+  readinessProbe:
+    failureThreshold: 5
+    initialDelaySeconds: 15
+    periodSeconds: 15
+    successThreshold: 1
+    timeoutSeconds: 5
+
+  # Resources (optional)
+  resources: {}
+    # requests:
+    #   cpu: 100m
+    #   memory: 128Mi
+    # limits:
+    #   cpu: 100m
+    #   memory: 128Mi
+
+# External Config - Additional Valkey configuration
+externalConfig:
+  enabled: false
+  data: |
+    tcp-keepalive 400
+    slowlog-max-len 158
+    stream-node-max-bytes 2048
+
+# TLS Configuration
+# TLS is enabled when all four fields (ca, cert, key, secret.secretName) are non-empty.
+TLS:
+  ca: ca.crt
+  cert: tls.crt
+  key: tls.key
+  secret:
+    secretName: ""
+
+# Storage Configuration (optional)
+storage:
+  enabled: false
+  # volumeClaimTemplate:
+  #   spec:
+  #     storageClassName: standard
+  #     accessModes:
+  #       - ReadWriteOnce
+  #     resources:
+  #       requests:
+  #         storage: 1Gi
+
+# PVC Retention Policy
+persistentVolumeClaimRetentionPolicy:
+  whenDeleted: Delete
+  whenScaled: Retain
+
+# External Service Configuration
+# Creates a LoadBalancer/NodePort service pointing at the standalone pod.
+externalService:
+  enabled: false
+  # annotations:
+  #   foo: bar
+  serviceType: LoadBalancer
+  port: 6379
+  # nodePort: 32379   # Only used when serviceType is NodePort

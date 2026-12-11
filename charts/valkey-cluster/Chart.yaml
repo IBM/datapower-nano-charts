@@ -1,0 +1,12 @@
+---
+apiVersion: v2
+name: valkey-cluster
+description: Minimal Valkey cluster setup for Kubernetes
+version: 1.1.0
+appVersion: "8.1.12"
+keywords:
+- valkey
+- cluster
+- database
+- kubernetes
+type: application
